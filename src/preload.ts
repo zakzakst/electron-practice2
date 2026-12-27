@@ -13,4 +13,8 @@ contextBridge.exposeInMainWorld("desktop", {
   getAppVersion: () => {
     return ipcRenderer.invoke("get-app-version");
   },
+
+  readTextFile: () => {
+    return ipcRenderer.invoke("read-text-file");
+  },
 });

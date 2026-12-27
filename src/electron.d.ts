@@ -6,6 +6,7 @@ declare global {
       platform: string;
       getPlatform: () => Promise<string>;
       getAppVersion: () => Promise<string>;
+      readTextFile: () => Promise<string | null>;
     };
   }
 }

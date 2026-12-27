@@ -4,6 +4,7 @@ import { useState } from "react";
 export const HomePage = () => {
   const [platform, setPlatform] = useState("");
   const [appVersion, setAppVersion] = useState("");
+  const [fileContent, setFileContent] = useState("");
 
   const handleGetPlatform = async () => {
     const result = await window.desktop.getPlatform();
@@ -13,6 +14,14 @@ export const HomePage = () => {
   const handleGetAppVersion = async () => {
     const result = await window.desktop.getAppVersion();
     setAppVersion(result);
+  };
+
+  const handleReadFile = async () => {
+    const result = await window.desktop.readTextFile();
+    if (result === null) {
+      return;
+    }
+    setFileContent(result);
   };
 
   return (
@@ -47,6 +56,11 @@ export const HomePage = () => {
           アプリのバージョンを取得する
         </button>
         {appVersion && <p>アプリのバージョン: {appVersion}</p>}
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleReadFile}>テキストファイルを読み込む</button>
+        {fileContent && <pre>{fileContent}</pre>}
       </div>
     </>
   );
