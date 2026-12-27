@@ -25,6 +25,7 @@ const createWindow = () => {
     minHeight: 300,
     alwaysOnTop: false,
     show: false,
+    icon: path.join(app.getAppPath(), "public", "favicon.ico"),
   });
 
   // サイズ取得
