@@ -29,4 +29,8 @@ contextBridge.exposeInMainWorld("desktop", {
   getNodeVersion: () => {
     return ipcRenderer.invoke("get-node-version");
   },
+
+  showNotification: (title: string, body: string) => {
+    return ipcRenderer.invoke("show-notification", title, body);
+  },
 });

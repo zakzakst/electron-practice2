@@ -10,6 +10,7 @@ declare global {
       writeTextFile: (content: string) => Promise<boolean>;
       selectFolder: () => Promise<string | null>;
       getNodeVersion: () => Promise<string>;
+      showNotification: (title: string, body: string) => Promise<boolean>;
     };
   }
 }

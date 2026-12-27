@@ -47,6 +47,16 @@ export const HomePage = () => {
     setNodeVersion(result);
   };
 
+  const handleShowNotification = async () => {
+    const result = await window.desktop.showNotification(
+      "Electron Learning",
+      "通知のテストです！",
+    );
+    if (!result) {
+      alert("通知を利用できませんでした");
+    }
+  };
+
   return (
     <>
       <h1 className="text-3xl font-bold underline">Hello Electron!</h1>
@@ -104,6 +114,10 @@ export const HomePage = () => {
           Node.jsのバージョンを取得する
         </button>
         {nodeVersion && <p>Node.jsのバージョン: {nodeVersion}</p>}
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleShowNotification}>OS通知を表示する</button>
       </div>
     </>
   );
