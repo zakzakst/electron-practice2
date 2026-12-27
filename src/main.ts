@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain, dialog } from "electron";
 import path from "node:path";
 import fs from "node:fs/promises";
 import started from "electron-squirrel-startup";
+import { ipcMainInit } from "./main/ipcs";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -155,3 +156,5 @@ ipcMain.handle("write-text-file", async (_event, content: string) => {
   await fs.writeFile(result.filePath, content, "utf-8");
   return true;
 });
+
+ipcMainInit();

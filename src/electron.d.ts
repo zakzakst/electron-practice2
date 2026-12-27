@@ -8,6 +8,8 @@ declare global {
       getAppVersion: () => Promise<string>;
       readTextFile: () => Promise<string | null>;
       writeTextFile: (content: string) => Promise<boolean>;
+      selectFolder: () => Promise<string | null>;
+      getNodeVersion: () => Promise<string>;
     };
   }
 }

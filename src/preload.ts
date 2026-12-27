@@ -21,4 +21,12 @@ contextBridge.exposeInMainWorld("desktop", {
   writeTextFile: (content: string) => {
     return ipcRenderer.invoke("write-text-file", content);
   },
+
+  selectFolder: () => {
+    return ipcRenderer.invoke("select-folder");
+  },
+
+  getNodeVersion: () => {
+    return ipcRenderer.invoke("get-node-version");
+  },
 });

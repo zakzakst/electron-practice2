@@ -6,6 +6,8 @@ export const HomePage = () => {
   const [appVersion, setAppVersion] = useState("");
   const [fileContent, setFileContent] = useState("");
   const [memo, setMemo] = useState("");
+  const [folderPath, setFolderPath] = useState("");
+  const [nodeVersion, setNodeVersion] = useState("");
 
   const handleGetPlatform = async () => {
     const result = await window.desktop.getPlatform();
@@ -30,6 +32,19 @@ export const HomePage = () => {
     if (saved) {
       alert("ファイルを保存しました！");
     }
+  };
+
+  const handleSelectFolder = async () => {
+    const result = await window.desktop.selectFolder();
+    if (result === null) {
+      return;
+    }
+    setFolderPath(result);
+  };
+
+  const handleGetNodeVersion = async () => {
+    const result = await window.desktop.getNodeVersion();
+    setNodeVersion(result);
   };
 
   return (
@@ -77,6 +92,18 @@ export const HomePage = () => {
           onChange={(event) => setMemo(event.target.value)}
         />
         <button onClick={handleWriteFile}>テキストファイルを保存する</button>
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleSelectFolder}>フォルダを選択する</button>
+        {folderPath && <p>フォルダのパス: {folderPath}</p>}
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleGetNodeVersion}>
+          Node.jsのバージョンを取得する
+        </button>
+        {nodeVersion && <p>Node.jsのバージョン: {nodeVersion}</p>}
       </div>
     </>
   );
