@@ -1,4 +1,12 @@
-import { app, BrowserWindow, ipcMain, dialog, Tray, Menu } from "electron";
+import {
+  app,
+  BrowserWindow,
+  ipcMain,
+  dialog,
+  Tray,
+  Menu,
+  globalShortcut,
+} from "electron";
 import path from "node:path";
 import fs from "node:fs/promises";
 import started from "electron-squirrel-startup";
@@ -118,12 +126,31 @@ const createTray = (mainWindow: BrowserWindow) => {
   tray.setContextMenu(contextMenu);
 };
 
+const registerShortcuts = (mainWindow: BrowserWindow) => {
+  const registered = globalShortcut.register(
+    "CommandOrControl+Shift+Space",
+    () => {
+      if (!mainWindow) {
+        createWindow();
+      }
+
+      mainWindow?.show();
+      mainWindow?.focus();
+    },
+  );
+
+  if (!registered) {
+    console.error("ショートカットの登録に失敗しました");
+  }
+};
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   const mainWindow = createWindow();
   createTray(mainWindow);
+  registerShortcuts(mainWindow);
 
   // On OS X it's common to re-create a window in the app when the
   // dock icon is clicked and there are no other windows open.
@@ -132,6 +159,10 @@ app.whenReady().then(() => {
       createWindow();
     }
   });
+});
+
+app.on("will-quit", () => {
+  globalShortcut.unregisterAll();
 });
 
 // Quit when all windows are closed, except on macOS. There, it's common
