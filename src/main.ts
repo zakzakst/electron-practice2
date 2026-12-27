@@ -136,3 +136,22 @@ ipcMain.handle("read-text-file", async () => {
   const content = await fs.readFile(filePath, "utf-8");
   return content;
 });
+
+ipcMain.handle("write-text-file", async (_event, content: string) => {
+  const result = await dialog.showSaveDialog({
+    defaultPath: "memo.txt",
+    filters: [
+      {
+        name: "Text Files",
+        extensions: ["txt"],
+      },
+    ],
+  });
+
+  if (result.canceled || !result.filePath) {
+    return false;
+  }
+
+  await fs.writeFile(result.filePath, content, "utf-8");
+  return true;
+});

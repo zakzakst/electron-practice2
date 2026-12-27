@@ -5,6 +5,7 @@ export const HomePage = () => {
   const [platform, setPlatform] = useState("");
   const [appVersion, setAppVersion] = useState("");
   const [fileContent, setFileContent] = useState("");
+  const [memo, setMemo] = useState("");
 
   const handleGetPlatform = async () => {
     const result = await window.desktop.getPlatform();
@@ -22,6 +23,13 @@ export const HomePage = () => {
       return;
     }
     setFileContent(result);
+  };
+
+  const handleWriteFile = async () => {
+    const saved = await window.desktop.writeTextFile(memo);
+    if (saved) {
+      alert("ファイルを保存しました！");
+    }
   };
 
   return (
@@ -61,6 +69,14 @@ export const HomePage = () => {
       <div className="mt-4">
         <button onClick={handleReadFile}>テキストファイルを読み込む</button>
         {fileContent && <pre>{fileContent}</pre>}
+      </div>
+
+      <div className="mt-4">
+        <textarea
+          value={memo}
+          onChange={(event) => setMemo(event.target.value)}
+        />
+        <button onClick={handleWriteFile}>テキストファイルを保存する</button>
       </div>
     </>
   );

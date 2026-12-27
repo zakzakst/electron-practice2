@@ -17,4 +17,8 @@ contextBridge.exposeInMainWorld("desktop", {
   readTextFile: () => {
     return ipcRenderer.invoke("read-text-file");
   },
+
+  writeTextFile: (content: string) => {
+    return ipcRenderer.invoke("write-text-file", content);
+  },
 });

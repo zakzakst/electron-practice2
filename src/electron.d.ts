@@ -7,6 +7,7 @@ declare global {
       getPlatform: () => Promise<string>;
       getAppVersion: () => Promise<string>;
       readTextFile: () => Promise<string | null>;
+      writeTextFile: (content: string) => Promise<boolean>;
     };
   }
 }
