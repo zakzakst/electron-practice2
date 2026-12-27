@@ -11,6 +11,7 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import started from "electron-squirrel-startup";
 import { ipcMainInit } from "./main/ipcs";
+import { createApplicationMenu } from "./main/createApplicationMenu";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -151,6 +152,7 @@ app.whenReady().then(() => {
   const mainWindow = createWindow();
   createTray(mainWindow);
   registerShortcuts(mainWindow);
+  createApplicationMenu(mainWindow);
 
   // On OS X it's common to re-create a window in the app when the
   // dock icon is clicked and there are no other windows open.
