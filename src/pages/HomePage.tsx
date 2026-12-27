@@ -1,6 +1,20 @@
 import { Link } from "react-router";
+import { useState } from "react";
 
 export const HomePage = () => {
+  const [platform, setPlatform] = useState("");
+  const [appVersion, setAppVersion] = useState("");
+
+  const handleGetPlatform = async () => {
+    const result = await window.desktop.getPlatform();
+    setPlatform(result);
+  };
+
+  const handleGetAppVersion = async () => {
+    const result = await window.desktop.getAppVersion();
+    setAppVersion(result);
+  };
+
   return (
     <>
       <h1 className="text-3xl font-bold underline">Hello Electron!</h1>
@@ -21,6 +35,18 @@ export const HomePage = () => {
         <Link to="/about">About</Link>
         <Link to="/users">Users</Link>
         <Link to="/other">Other</Link>
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleGetPlatform}>OS情報を取得する</button>
+        {platform && <p>Platform: {platform}</p>}
+      </div>
+
+      <div className="mt-4">
+        <button onClick={handleGetAppVersion}>
+          アプリのバージョンを取得する
+        </button>
+        {appVersion && <p>アプリのバージョン: {appVersion}</p>}
       </div>
     </>
   );
