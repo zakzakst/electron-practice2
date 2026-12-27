@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, dialog } from "electron";
+import { app, BrowserWindow, ipcMain, dialog, Tray, Menu } from "electron";
 import path from "node:path";
 import fs from "node:fs/promises";
 import started from "electron-squirrel-startup";
@@ -9,7 +9,10 @@ if (started) {
   app.quit();
 }
 
-const createWindow = () => {
+let tray: Tray | null = null;
+let isQuitting = false;
+
+const createWindow = (): BrowserWindow => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 800,
@@ -71,6 +74,13 @@ const createWindow = () => {
     mainWindow.show();
   });
 
+  mainWindow.on("close", (event) => {
+    if (!isQuitting) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
+
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
     mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
@@ -82,13 +92,38 @@ const createWindow = () => {
 
   // Open the DevTools.
   // mainWindow.webContents.openDevTools();
+  return mainWindow;
+};
+
+const createTray = (mainWindow: BrowserWindow) => {
+  tray = new Tray(path.join(app.getAppPath(), "public", "tray.png"));
+  tray.setToolTip("Electron Learning");
+
+  const contextMenu = Menu.buildFromTemplate([
+    {
+      label: "アプリを表示",
+      click: () => {
+        mainWindow?.show();
+      },
+    },
+    {
+      label: "アプリを終了",
+      click: () => {
+        isQuitting = true;
+        app.quit();
+      },
+    },
+  ]);
+
+  tray.setContextMenu(contextMenu);
 };
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
-  createWindow();
+  const mainWindow = createWindow();
+  createTray(mainWindow);
 
   // On OS X it's common to re-create a window in the app when the
   // dock icon is clicked and there are no other windows open.
