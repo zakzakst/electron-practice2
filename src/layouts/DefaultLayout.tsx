@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router';
+import { Outlet } from "react-router";
 
 export const DefaultLayout = () => {
   return (
@@ -7,7 +7,10 @@ export const DefaultLayout = () => {
       <main>
         <Outlet />
       </main>
-      <footer>Footer</footer>
+      <footer>
+        <p>Footer</p>
+        <img src="/footer/bg.jpg" alt="" />
+      </footer>
     </div>
   );
 };
