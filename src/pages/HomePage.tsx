@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from "react-router";
 
 export const HomePage = () => {
   return (
@@ -7,9 +7,11 @@ export const HomePage = () => {
 
       <p>Electron + React + TypeScript</p>
 
+      <p>OS Platform: {window.desktop.platform}</p>
+
       <button
         onClick={() => {
-          alert('Hello Electron!');
+          alert("Hello Electron!");
         }}
       >
         Click Me
